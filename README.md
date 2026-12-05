@@ -3,36 +3,40 @@
 
 [![CI Pipeline](https://github.com/JoseCaja/proyecto_hd_ap1/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseCaja/proyecto_hd_ap1/actions/workflows/ci.yml)
 [![Estado APF3](https://img.shields.io/badge/Versi%C3%B3n-v0.9.0--rc.1-blue.svg)](https://github.com/JoseCaja/proyecto_hd_ap1)
+[![Docker](https://img.shields.io/badge/Docker-Nginx%20Alpine-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![Despliegue](https://img.shields.io/badge/Vercel-Producci%C3%B3n-black?logo=vercel)](https://vercel.com)
 
 ---
 
 ## 📌 Descripción del Proyecto
 
-**Moda y Estilo Única** es una plataforma web orientada al comercio electrónico de prendas de vestir y calzado femenino. En esta etapa del ciclo de vida del software (**APF3 - Versión Candidata v0.9.0-rc.1**), el repositorio ha sido optimizado y dotado de prácticas modernas de ingeniería de software:
+**Moda y Estilo Única** es una plataforma web orientada al comercio electrónico de prendas de vestir y calzado femenino. En esta etapa de cierre del ciclo de vida del software (**Proyecto Final - Versión v1.0.0**), el repositorio consolida prácticas modernas de ingeniería de software:
 - Higiene rigurosa y portabilidad del código fuente.
 - Normalización y optimización de recursos multimedia (formatos ligeros WebP y nomenclatura `kebab-case`).
 - Control de calidad mediante análisis estático de código HTML5 y verificación de sintaxis JavaScript.
 - Automatización integral mediante flujos de **Integración Continua (CI)** y **Entrega Continua (CD)** con GitHub Actions hacia la nube en **Vercel**, con soporte desacoplado para servicios backend en **Render**.
+- Empaquetado y despliegue portátil mediante contenedores **Docker** y **Docker Compose** sobre un servidor web ligero **Nginx Alpine**.
 
 ---
 
-## 🌐 Despliegue en la Nube
+## 🌐 Despliegue en la Nube y Contenedores
 
-El frontend estático se encuentra configurado para su despliegue continuo en producción:
+La aplicación puede ejecutarse tanto en producción en la nube como en cualquier entorno local aislado mediante contenedores:
 
 - **Enlace de Producción (Vercel):** `[URL de producción en Vercel]`
-- **Plataforma:** Vercel (Edge Network con compresión y cabeceras de caché inmutable para recursos estáticos).
+- **Plataforma Cloud:** Vercel (Edge Network con compresión y cabeceras de caché inmutable para recursos estáticos).
+- **Contenerización:** Imagen basada en `nginx:alpine` configurada mediante `Dockerfile` y orquestada con `docker-compose.yml` en el puerto local `8080`.
 - **Backend (Preparado):** Render (mediante Webhook / Deploy Hook automatizado).
 
 ---
 
-## 🎯 Objetivos de la Entrega (APF3)
+## 🎯 Objetivos de la Entrega Final
 
 1. **Higiene y Estandarización:** Exclusión estricta de archivos locales del sistema operativo (`.DS_Store`) y configuraciones de editor (`.vscode`), estandarizando nombres de recursos multimedia para evitar errores 404 en servidores Linux.
 2. **Optimización de Rendimiento:** Reducción drástica del peso del catálogo gráfico convirtiendo imágenes PNG pesadas a formato `.webp` de alta fidelidad (< 300 KB).
 3. **Control de Calidad Automático (CI):** Ejecución desatendida de validación de sintaxis ECMAScript, auditoría HTML5 (`.htmlhintrc`) e integridad de rutas internas.
 4. **Despliegue Automatizado (CD):** Publicación automática en Vercel tras la integración exitosa de cambios validados en la rama `main`.
+5. **Portabilidad con Contenedores:** Empaquetado de la aplicación web en un contenedor Docker ligero para garantizar una ejecución idéntica en cualquier máquina sin depender de configuraciones locales.
 
 ---
 
@@ -44,8 +48,11 @@ proyecto_hd_ap1/
 │   └── workflows/
 │       ├── ci.yml                 # Pipeline de Integración Continua (CI)
 │       └── cd.yml                 # Pipeline de Entrega Continua (CD) hacia Vercel y Render
+├── .dockerignore                  # Archivos excluidos al construir la imagen Docker
 ├── .gitignore                     # Exclusiones de Git (SO, IDEs, dependencias, Vercel)
 ├── .htmlhintrc                    # Reglas estándar de análisis estático HTML5
+├── Dockerfile                     # Definición de imagen Docker basada en nginx:alpine
+├── docker-compose.yml             # Orquestación y mapeo de puertos (8080:80)
 ├── assets/                        # Recursos gráficos optimizados (WebP / JPG en kebab-case)
 │   ├── acerca.jpg
 │   ├── baggy-jeans.jpg
@@ -77,7 +84,6 @@ proyecto_hd_ap1/
 ├── tienda.html                    # Catálogo categorizado de prendas, calzado y jeans
 ├── vercel.json                    # Configuración de despliegue y caché estática en Vercel
 └── README.md                      # Documentación técnica integral
-```
 
 ---
 
